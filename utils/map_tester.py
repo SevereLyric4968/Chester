@@ -3,8 +3,8 @@ from pyniryo import *
 import json
 import keyboard
 
-locationMap = json.load(open("location_maps/custom_ik_locations.json"))
-robotIpAddress = "192.168.42.2"
+locationMap = json.load(open(r"C:\Users\Jayda\PycharmProjects\Chester\location_maps\custom_ik_locations.json"))
+robotIpAddress = "10.10.10.10"
 robot = NiryoRobot(robotIpAddress)
 robot.calibrate_auto()
 pin_electromagnet = PinID.DO4

@@ -1,6 +1,6 @@
 import json
 import os
-from pyniryo import NiryoRobot
+from pyniryo import NiryoRobot,PinID
 import inverse_kinematics as ik
 
 usingIK=True
@@ -130,8 +130,13 @@ def calibrateBoard(robot, outputPath, pieceCounts, side):
 
     print(f"\n{side} calibration complete.")
 
-robot = NiryoRobot("192.168.42.2")
+robot = NiryoRobot("10.10.10.10")
 robot.calibrate_auto()
+
+pin_electromagnet = PinID.DO4
+robot.setup_electromagnet(pin_electromagnet)
+
+robot.activate_electromagnet(pin_electromagnet)
 
 pieceCounts = {
         "k": 1,
@@ -143,6 +148,6 @@ pieceCounts = {
     }
 
 if usingIK:
-    calibrateBoard(robot, r"location_maps\custom_ik_locations.json", pieceCounts,"black")
+    calibrateBoard(robot, r"C:\Users\Jayda\PycharmProjects\Chester\location_maps\custom_ik_locations.json", pieceCounts,"black")
 else:
     calibrateBoard(robot, r"location_maps\testLocations.json", pieceCounts, "black")
